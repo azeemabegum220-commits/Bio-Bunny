@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Lesson images match their biology topic and show source licences",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "human reproductive anatomy image",
+      "evolution fossil evidence image",
+      "flower structure image",
+      "photosynthesis image",
+      "lesson-specific open image attribution",
+      "no unrelated diagram fallback"
+    ],
+    "description": "Verify mapped lessons display context-matched Wikimedia Commons images with source and licence credits, and unmatched topics never fall back to a generic image.",
+    "steps": [
+      "Open Intermediate 2nd Year and select Human Reproduction and Reproductive Health",
+      "Open Evolution",
+      "Open Sexual Reproduction in Flowering Plants",
+      "Open Photosynthesis in Higher Plants",
+      "Open a lesson without a verified image mapping"
+    ],
+    "expected": "Human reproduction shows reproductive anatomy, evolution shows an evolutionary tree, flowering plant reproduction shows flower anatomy, photosynthesis shows its process, each image links to its source and licence, and unmapped lessons show a clear no-image notice."
+  }
+]
