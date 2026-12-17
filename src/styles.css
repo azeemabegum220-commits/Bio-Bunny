@@ -33,3 +33,33 @@
 @media(max-width:620px){.open-diagram{padding:9px}.open-diagram-image{max-height:390px}}
 
 .nickname-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(27,52,38,.72);backdrop-filter:blur(7px);animation:nickFade .35s ease both}.nickname-card{width:min(100%,470px);padding:clamp(24px,6vw,38px);border:3px solid #f2d56d;border-radius:28px;background:radial-gradient(circle at 90% 5%,#fff0b8 0,transparent 34%),#fffdf5;box-shadow:0 24px 80px #152d2080;display:flex;flex-direction:column;gap:13px;text-align:center;animation:nickPop .45s cubic-bezier(.2,.8,.2,1) both}.nickname-mascot{font-size:54px;line-height:1.1}.nickname-card h2{font-family:'Baloo 2',sans-serif;font-size:clamp(25px,6vw,34px);line-height:1.12;margin:0;color:#24563d}.nickname-card p{margin:0 0 5px;color:#607363;line-height:1.55}.nickname-card label{text-align:left;font-weight:800;color:#35533e}.nickname-card input{width:100%;box-sizing:border-box;border:2px solid #d9e5d2;border-radius:14px;padding:14px 16px;font:700 16px 'Nunito',sans-serif;background:#fff}.nickname-card input:focus{outline:3px solid #ffdf7a;border-color:#65936b}.nickname-card .btn{justify-content:center}.nickname-card small{color:#879184;font-size:11px}.learner-greeting{max-width:1180px;margin:16px auto 0;padding:12px 18px;border-radius:16px;background:#fff1c9;color:#5a5834}.learner-greeting b{color:#24563d}@keyframes nickFade{from{opacity:0}to{opacity:1}}@keyframes nickPop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+
+/* Diagram Studio */
+.diagram-studio{margin-top:34px;padding:clamp(18px,3vw,34px);border-radius:28px;background:linear-gradient(145deg,#effaf5 0%,#fff9e9 55%,#f1f6ff 100%);border:1px solid #dcebe0}
+.diagram-studio .section-head{align-items:center}
+.studio-count{background:#fff;border:1px solid #d7e7dc;border-radius:999px;padding:9px 13px;font-size:.82rem;font-weight:800;color:#35664b;white-space:nowrap}
+.studio-layout{display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.studio-library,.studio-viewer{background:rgba(255,255,255,.88);border:1px solid #e0e9df;border-radius:20px;padding:15px;min-width:0}
+.studio-gallery{display:grid;gap:8px;max-height:610px;overflow:auto;padding:4px 3px 4px 0}
+.studio-diagram-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:11px;align-items:center;text-align:left;padding:8px;border:1px solid #e5ece6;border-radius:14px;background:#fff;color:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.studio-diagram-card:hover{transform:translateY(-2px);border-color:#8dbca0}
+.studio-diagram-card.selected{border:2px solid #4c9a70;background:#f0faf3;box-shadow:0 4px 14px #427e5017}
+.studio-diagram-card img{width:76px;height:62px;object-fit:contain;background:#f8faf7;border-radius:9px}
+.studio-diagram-card span{display:grid;gap:4px;min-width:0}
+.studio-diagram-card b{font-size:.83rem;line-height:1.25}
+.studio-diagram-card small{font-size:.7rem;color:#65766a}
+.studio-diagram-card[hidden]{display:none}
+.studio-viewer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.studio-viewer-head h3{margin:8px 0 0;font-size:1.2rem}
+.studio-viewer .open-diagram{margin:0}
+.studio-viewer .open-diagram-image{max-height:520px;object-fit:contain;background:#fff}
+.studio-credit{display:grid;gap:5px;margin-top:13px;padding:12px 14px;background:#f5f8f3;border-radius:12px;font-size:.8rem}
+.studio-credit span{color:#68766b}
+.studio-credit a{color:#286b49;font-weight:750;text-decoration:underline}
+.studio-recall-panel{min-height:290px;padding:clamp(22px,4vw,44px);border:2px dashed #b5cdbb;border-radius:18px;background:repeating-linear-gradient(0deg,#fff 0,#fff 31px,#edf4ef 32px);text-align:left}
+.recall-icon{font-size:2.4rem}
+.studio-recall-panel h3{font-size:1.3rem}
+.studio-recall-panel li{margin:9px 0}
+.studio-hint{font-weight:750;color:#37734f}
+@media(max-width:760px){.studio-layout{grid-template-columns:1fr}.studio-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-height:420px}.studio-diagram-card{grid-template-columns:1fr;align-content:start}.studio-diagram-card img{width:100%;height:88px}.studio-viewer-head{align-items:flex-start;flex-direction:column}.studio-viewer-head .btn{width:100%}.studio-count{font-size:.72rem}}
