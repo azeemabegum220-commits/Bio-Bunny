@@ -1,0 +1,17 @@
+/* Generated using AppDeploy UI skill */
+
+/* Animated Bio Bunny learning crew and weekly adventures */
+.crew-zone{padding:42px 8vw 48px;background:radial-gradient(circle at 10% 10%,#fff0c5 0,transparent 25%),linear-gradient(145deg,#fffdf4,#f0f7e9)}
+.crew-heading{max-width:1120px;margin:0 auto 22px}.crew-heading h2{font:800 32px 'Baloo 2';color:#354d3b;margin:6px 0}.crew-heading p{font-size:13px;line-height:1.7;color:#74806c;max-width:700px}
+.crew-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.crew-card{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:17px 8px 14px;border:1px solid #e8dfc9;border-radius:18px;background:#fff;cursor:pointer;color:#405b43;transition:transform .22s,box-shadow .22s,border-color .22s;overflow:hidden}
+.crew-card:hover,.crew-card.crew-active{transform:translateY(-6px);border-color:#8eb58b;box-shadow:0 12px 24px #536d351c;background:#fffef8}
+.crew-avatar{display:grid;place-items:center;width:100%;height:82px;font-size:58px;filter:drop-shadow(0 7px 5px #62532b20);animation:crew-float 2.7s ease-in-out infinite;animation-delay:calc(var(--crew-delay,0)*-1s)}.crew-emoji{display:grid;place-items:center;min-height:78px}.axolotl-art{display:block;width:100%;max-width:126px;height:82px;overflow:visible;filter:drop-shadow(0 5px 3px #b96d8526)}.original-guide-character .axolotl-art{width:100%;max-width:112px;height:78px}.original-guide-character .crew-emoji{font-size:54px}
+.crew-1 .crew-avatar{animation-delay:-.4s}.crew-2 .crew-avatar{animation-delay:-.8s}.crew-3 .crew-avatar{animation-delay:-1.2s}.crew-4 .crew-avatar{animation-delay:-1.6s}.crew-5 .crew-avatar{animation-delay:-2s}
+.crew-card b{font:800 15px 'Baloo 2'}.crew-card small{font-size:10px;color:#829078;text-align:center;line-height:1.4}.crew-spark{position:absolute;right:12px;top:8px;color:#d5a24a;font-size:18px;animation:spark-twinkle 2s infinite}
+@keyframes crew-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes spark-twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(35deg)}}
+.adventure-panel{max-width:1120px;margin:20px auto 0;padding:21px 24px;border-radius:21px;background:linear-gradient(110deg,#e8f4df,#fff2d3);display:grid;grid-template-columns:130px 1fr;align-items:center;gap:20px;border:1px solid #e3e7d0}
+.adventure-art{font-size:65px;text-align:center;animation:crew-float 3.2s ease-in-out infinite}.adventure-copy h3{font:800 22px 'Baloo 2';color:#3c5940;margin:5px 0}.adventure-copy p{font-size:12px;line-height:1.7;color:#687365;max-width:740px}
+@media(max-width:820px){.crew-zone{padding:30px 16px}.crew-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.crew-card{padding:12px 5px}.crew-avatar{height:70px;font-size:49px}.adventure-panel{grid-template-columns:1fr;text-align:center;padding:19px}.adventure-copy p{margin:8px auto}}
+@media(max-width:380px){.crew-card small{font-size:9px}.crew-avatar{font-size:43px}}
