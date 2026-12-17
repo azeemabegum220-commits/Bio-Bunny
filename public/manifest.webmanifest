@@ -1,0 +1,23 @@
+{
+  "name": "Bio Bunny — Biology made curious",
+  "short_name": "Bio Bunny",
+  "description": "Biology lessons for Classes 6–12 and NEET with animated teaching companions, diagrams and learning games.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#fff6dc",
+  "categories": [
+    "education",
+    "science",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "./bio-bunny-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
