@@ -413,18 +413,31 @@ function bind() {
    return;
   }
   try {
-   window.speechSynthesis.cancel();
+   const speech=window.speechSynthesis;
+   if(speech.speaking && !speech.paused){
+    speech.pause();
+    if(status)status.textContent='⏸ Audio paused. Tap Resume to continue.';
+    if(button){button.textContent='▶ Resume';button.title='Resume character audio';}
+    return;
+   }
+   if(speech.paused){
+    speech.resume();
+    if(status)status.textContent='🔊 Playing lesson audio…';
+    if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}
+    return;
+   }
+   speech.cancel();
    const utterance=new SpeechSynthesisUtterance(textToRead);
    const availableVoices=window.speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
    const characterIndex=characters.indexOf(activeCharacter);
    if(availableVoices.length) utterance.voice=availableVoices[characterIndex%availableVoices.length];
    utterance.lang='en-IN'; utterance.rate=activeCharacter.voice.rate; utterance.pitch=activeCharacter.voice.pitch;
-   utterance.onstart=()=>{if(status)status.textContent='🔊 Playing lesson audio…';if(button)button.textContent='⏸ Stop';};
-   utterance.onend=()=>{if(status)status.textContent='Finished listening. You can play it again.';if(button)button.textContent='🔊 Listen';};
-   utterance.onerror=(event)=>{if(status)status.textContent='Audio could not start ('+event.error+'). Check your device media volume or try Chrome.';if(button)button.textContent='🔊 Listen';};
-   window.speechSynthesis.speak(utterance);
+   utterance.onstart=()=>{if(status)status.textContent='🔊 Playing lesson audio…';if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}};
+   utterance.onend=()=>{if(status)status.textContent='Finished listening. You can play it again.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
+   utterance.onerror=(event)=>{if(status)status.textContent='Audio could not start ('+event.error+'). Check your device media volume or try Chrome.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
+   speech.speak(utterance);
    if(status && window.speechSynthesis.pending) status.textContent='Preparing voice…';
-   if(button)button.textContent='⏸ Stop';
+   if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}
   } catch(error) {
    if(status)status.textContent='Unable to play audio on this device. Try Chrome or check text-to-speech settings.';
    if(button)button.textContent='🔊 Listen';
