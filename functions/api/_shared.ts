@@ -38,7 +38,7 @@ export async function readLesson(request: Request): Promise<{ lesson: LessonCont
 }
 
 export async function runText(env: Env, messages: Array<{ role: "system" | "user" | "assistant"; content: string }>, maxTokens: number, temperature: number): Promise<string> {
-  const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+  const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
     messages,
     max_tokens: maxTokens,
     temperature
