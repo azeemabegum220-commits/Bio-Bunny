@@ -116,12 +116,12 @@ const courses:Course[] = [
 ];
 
 const characters = [
- {name:'Dodo',emoji:'🦤',role:'Your curious lesson guide',line:'Let’s discover this idea together!',voice:{pitch:1.16,rate:0.94}},
- {name:'Axolotl',emoji:'🩷',role:'The concept explainer',line:'I’ll break the tricky parts into tiny steps.',voice:{pitch:1.34,rate:0.86}},
- {name:'Thylacine',emoji:'🐯',role:'The story teller',line:'Let’s connect science to the real world.',voice:{pitch:0.82,rate:0.91}},
- {name:'Kākāpō',emoji:'🦜',role:'The quiz champion',line:'Ready for a quick challenge?',voice:{pitch:1.48,rate:1.02}},
- {name:'Saola',emoji:'🦌',role:'The nature guide',line:'Let’s see how this works in nature.',voice:{pitch:1.04,rate:0.88}},
- {name:'Glass Frog',emoji:'🐸',role:'The observation expert',line:'Look closely at the details!',voice:{pitch:1.24,rate:1.08}}
+ {name:'Dodo',emoji:'🦤',role:'Your curious lesson guide',line:'Let’s discover this idea together!',voice:{pitch:1.12,rate:0.98,voiceIndex:0,description:'Warm, bright storyteller'}},
+ {name:'Axolotl',emoji:'🩷',role:'The concept explainer',line:'I’ll break the tricky parts into tiny steps.',voice:{pitch:1.48,rate:0.82,voiceIndex:1,description:'Soft, gentle and reassuring'}},
+ {name:'Thylacine',emoji:'🐯',role:'The story teller',line:'Let’s connect science to the real world.',voice:{pitch:0.72,rate:0.88,voiceIndex:2,description:'Deep, calm and thoughtful'}},
+ {name:'Kākāpō',emoji:'🦜',role:'The quiz champion',line:'Ready for a quick challenge?',voice:{pitch:1.68,rate:1.12,voiceIndex:0,description:'High, lively and playful'}},
+ {name:'Saola',emoji:'🦌',role:'The nature guide',line:'Let’s see how this works in nature.',voice:{pitch:0.96,rate:0.78,voiceIndex:1,description:'Quiet, mellow and unhurried'}},
+ {name:'Glass Frog',emoji:'🐸',role:'The observation expert',line:'Look closely at the details!',voice:{pitch:1.32,rate:1.18,voiceIndex:2,description:'Light, curious and quick'}}
 ];
 
 const mascot = `<svg viewBox="0 0 100 100" role="img" aria-label="Bio Bunny yellow mascot"><path d="M28 34 Q12 1 27 8 Q43 12 42 34 M59 33 Q63 4 77 11 Q87 21 70 40" fill="#f8d44f" stroke="#9b7628" stroke-width="3"/><circle cx="50" cy="55" r="36" fill="#ffdf62" stroke="#9b7628" stroke-width="3"/><circle cx="38" cy="52" r="4" fill="#443b2b"/><circle cx="62" cy="52" r="4" fill="#443b2b"/><path d="M44 65 Q50 72 57 65" fill="none" stroke="#9b5545" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="62" r="5" fill="#f59c91" opacity=".8"/><circle cx="71" cy="62" r="5" fill="#f59c91" opacity=".8"/></svg>`;
@@ -296,7 +296,7 @@ function characterTeamHtml():string {
  const adventure = activeCourse.id==='6' || activeCourse.id==='7'
   ? 'The Mystery of the Living Garden'
   : 'The Science Explorer Challenge';
- return `<section class="crew-zone" id="learning-crew"><div class="crew-heading"><span class="eyebrow">MEET YOUR BIO BUNNY TEAM</span><h2>Six friends. One big science adventure. ✨</h2><p>Each guide has a special talent. Tap a character to hear their mission briefing, then take them along as you explore your syllabus.</p></div><div class="crew-grid">${characters.map((c,i)=>`<button class="crew-card crew-${i}" data-crew="${i}" aria-label="Meet ${c.name}"><span class="crew-spark">${['✦','❋','✧','✷','✦','❀'][i]}</span><span class="crew-avatar">${characterArt(c.name)}</span><b>${c.name}</b><small>${c.role}</small></button>`).join('')}</div><div class="adventure-panel"><div class="adventure-art" aria-hidden="true">🗺️🌿</div><div class="adventure-copy"><span class="daily-label">THIS WEEK’S TEAM ADVENTURE</span><h3>${adventure}</h3><p id="crew-message" aria-live="polite">Dodo has found a mysterious trail in the Bio Bunny world. Choose a friend above to hear their special clue before you begin.</p><button class="btn primary" id="crew-adventure">Begin the adventure →</button></div></div></section>`;
+ return `<section class="crew-zone" id="learning-crew"><div class="crew-heading"><span class="eyebrow">MEET YOUR BIO BUNNY TEAM</span><h2>Six friends. One big science adventure. ✨</h2><p>Each guide has a special talent. Tap a character to hear their mission briefing, then take them along as you explore your syllabus.</p></div><div class="crew-grid">${characters.map((c,i)=>`<button class="crew-card crew-${i}" data-crew="${i}" aria-label="Meet ${c.name}"><span class="crew-spark">${['✦','❋','✧','✷','✦','❀'][i]}</span><span class="crew-avatar">${characterArt(c.name)}</span><b>${c.name}</b><small>${c.role}</small><small class="voice-note">Voice: ${c.voice.description}</small></button>`).join('')}</div><div class="adventure-panel"><div class="adventure-art" aria-hidden="true">🗺️🌿</div><div class="adventure-copy"><span class="daily-label">THIS WEEK’S TEAM ADVENTURE</span><h3>${adventure}</h3><p id="crew-message" aria-live="polite">Dodo has found a mysterious trail in the Bio Bunny world. Choose a friend above to hear their special clue before you begin.</p><button class="btn primary" id="crew-adventure">Begin the adventure →</button></div></div></section>`;
 }
 const dailyQuestions = [
  {q:'Which cell structure controls what enters and leaves the cell?',o:['Cell membrane','Cell wall','Nucleus','Ribosome'],a:0,e:'The selectively permeable cell membrane regulates movement into and out of the cell.'},
@@ -430,7 +430,7 @@ function bind() {
    const utterance=new SpeechSynthesisUtterance(textToRead);
    const availableVoices=window.speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
    const characterIndex=characters.indexOf(activeCharacter);
-   if(availableVoices.length) utterance.voice=availableVoices[characterIndex%availableVoices.length];
+   if(availableVoices.length) utterance.voice=availableVoices[activeCharacter.voice.voiceIndex%availableVoices.length];
    utterance.lang='en-IN'; utterance.rate=activeCharacter.voice.rate; utterance.pitch=activeCharacter.voice.pitch;
    utterance.onstart=()=>{if(status)status.textContent='🔊 Playing lesson audio…';if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}};
    utterance.onend=()=>{if(status)status.textContent='Finished listening. You can play it again.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
