@@ -42,5 +42,26 @@
       "Open a Class 9 lesson and confirm the Class 6–8 story panel is not shown"
     ],
     "expected": "All 18 Class 6–8 lessons show distinct story adventures. Each story includes three scenes, a guide label, the lesson's learning points, a clear takeaway and a prompt to try the lesson challenge. Class 9 and above retain their existing lesson layout."
+  },
+  {
+    "name": "Listen button narrates the complete story using the selected character voice",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "story lesson narration uses visible story adventure text",
+      "lesson summary remains as fallback when a story is unavailable",
+      "character-specific pitch and rate are applied",
+      "pause and resume controls remain available during narration",
+      "voice status text identifies story adventure playback"
+    ],
+    "description": "Verify that the lesson Listen control reads the story scenes and learning mission, not only the lesson title and summary, and applies the selected character's voice profile.",
+    "steps": [
+      "Open a Class 6, 7 or 8 lesson with a story adventure",
+      "Select each of the six characters and activate Listen",
+      "Confirm narration begins with the character greeting and continues through story scenes and mission",
+      "Pause narration and then resume it",
+      "Open a lesson without a story panel and activate Listen"
+    ],
+    "expected": "Story lessons are read aloud in full with the selected character's configured voice index, pitch and rate. The status text says story adventure. Pause and resume work. Lessons without a story panel read the lesson summary."
   }
 ]
