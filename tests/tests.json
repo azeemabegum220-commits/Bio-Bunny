@@ -20,5 +20,27 @@
       "Open a lesson without a verified image mapping"
     ],
     "expected": "Human reproduction shows reproductive anatomy, evolution shows an evolutionary tree, flowering plant reproduction shows flower anatomy, photosynthesis shows its process, each image links to its source and licence, and unmapped lessons show a clear no-image notice."
+  },
+  {
+    "name": "All Class 6–8 lessons open with original age-appropriate science adventures",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "all six Class 6 lessons have distinct stories",
+      "all six Class 7 lessons have distinct stories",
+      "all six Class 8 lessons have distinct stories",
+      "story concepts match lesson learning points",
+      "story scenes and mission remain readable on mobile",
+      "Class 9 and above lessons do not receive these story adventures"
+    ],
+    "description": "Check that every currently listed Class 6–8 lesson renders its own original story adventure with concept-aligned scenes, a character guide, a learning mission and a takeaway.",
+    "steps": [
+      "Open Class 6 and visit all six lessons",
+      "Open Class 7 and visit all six lessons",
+      "Open Class 8 and visit all six lessons",
+      "Confirm each story title and scenes match the selected lesson",
+      "Open a Class 9 lesson and confirm the Class 6–8 story panel is not shown"
+    ],
+    "expected": "All 18 Class 6–8 lessons show distinct story adventures. Each story includes three scenes, a guide label, the lesson's learning points, a clear takeaway and a prompt to try the lesson challenge. Class 9 and above retain their existing lesson layout."
   }
 ]
