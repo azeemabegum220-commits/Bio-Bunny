@@ -285,12 +285,103 @@ function expandedLessonHtml(lesson: Lesson): string {
 }
 
 function storyLessonHtml(lesson:Lesson):string {
- if(!['6','7'].includes(activeCourse.id)) return '';
- const friend = activeCharacter.name;
- const story = activeCourse.id === '6'
-  ? `One sunny morning, ${friend} invites you to explore a tiny nature trail. First, you meet a plant, a bird and a mushroom. They seem very different, but each is alive and carries out life processes. Your mission is to observe them, notice where they live, and discover how their features help them survive.`
-  : `Imagine you are on a science adventure with ${friend}. A plant is making food in the sunlight, an animal is using that food for energy, and tiny decomposers are returning nutrients to the soil. Follow the clues in this living community and see how each process connects to the next.`;
- return `<section class="story-lesson"><div class="story-kicker">📖 STORY TIME · ${activeCourse.label.toUpperCase()}</div><h3>${activeCourse.id==='6'?'The Little Nature Explorers':'The Great Life-Process Adventure'}</h3><p>${story}</p><div class="story-mission"><b>Your science mission</b><ol>${lesson.points.map(p=>`<li>${p}</li>`).join('')}</ol></div><p class="story-ending">At the end of the adventure, remember: <strong>${lesson.key}</strong></p></section>`;
+ if(!['6','7','8'].includes(activeCourse.id)) return '';
+ const guide = escapeHtml(activeCharacter.name);
+ const stories:Record<string,{title:string;scenes:string[];takeaway:string}> = {
+  '6-diversity':{title:'The Island Where Every Living Thing Had a Job',scenes:[
+   'A map blows out of the school garden and lands at the feet of the explorer. Dodo points to a tiny island drawn on it. “Three clues are waiting there,” Dodo says. “Find something that grows, something that moves, and something that breaks down fallen leaves.”',
+   'At the island, a tree makes its own food, a bird searches for food, and mushrooms grow on a fallen log. “We look different,” says the mushroom, “but we are all living organisms. We need materials and energy, carry out life processes and respond to our surroundings.”',
+   'The explorer sorts the island visitors by their shared features. Axolotl explains, “Grouping living things by similarities is classification. It helps us study the amazing variety of life. The place where an organism naturally lives is its habitat.”'
+  ],takeaway:'Living things are diverse, share life processes and can be grouped by common features. A habitat is the place where an organism lives.'},
+  '6-food':{title:'The Lunchbox That Powered the School Sports Day',scenes:[
+   'The school sports day is about to begin, but a young runner feels tired. Kākāpō opens the lunchbox like a detective opening a mystery case. “Let’s discover what food gives our bodies!”',
+   'A chapati and banana arrive as the energy team. “Carbohydrates are a quick and important energy source,” they explain. Nuts and a little oil join them: “Fats also store and supply energy.” A bowl of dal introduces the building team: “Proteins help the body grow and repair tissues.”',
+   'A glass of water, vegetables and fruit join the group. Saola explains that vitamins and minerals help the body work properly, water is essential for body processes, and fibre supports healthy digestion. “No single food does every job,” says the guide. “A balanced diet includes different nutrients in suitable amounts.”'
+  ],takeaway:'A balanced diet provides energy, materials for growth and repair, and nutrients that help the body function well.'},
+  '6-habitats':{title:'The Great Habitat Rescue Mission',scenes:[
+   'A hot wind sweeps across the Bio Bunny nature park. The explorer finds a cactus, a camel and a fish, each living in a very different place. Thylacine announces a mission: “Discover how each one is suited to its home.”',
+   'The cactus shows its spines. “My leaves are reduced to spines, which helps reduce water loss. My green stem makes food.” Near the pond, a fish glides through water with a streamlined body and fins that help it swim.',
+   'The team notices that sunlight, water, air and soil are part of the habitat too. Glass Frog explains, “Living parts such as plants and animals interact with non-living parts such as water and temperature. Features that help an organism survive and reproduce in its environment are called adaptations.”'
+  ],takeaway:'Adaptations help organisms survive and reproduce in particular environments. Habitats contain living and non-living components.'},
+  '6-plants':{title:'The Plant City With Four Busy Neighbourhoods',scenes:[
+   'The explorer enters Plant City, where every part of a plant has a job. At the underground station, tiny root hairs are collecting water and minerals from the soil. “We also anchor the plant,” says a root.',
+   'Above ground, the stem works like a transport tower. It supports the plant and carries water and minerals upwards, while food made in the leaves is transported to other parts. The leaves wave from the sunlight-powered food factory.',
+   'A flower opens its doors and explains that it contains the reproductive structures of a flowering plant. After reproduction, seeds may form and fruits can develop. Dodo smiles: “A plant is not a collection of separate pieces. Its parts work together.”'
+  ],takeaway:'Roots absorb and anchor, stems support and transport, leaves are major sites of photosynthesis, and flowers take part in reproduction.'},
+  '6-movement':{title:'The Museum of Moving Bodies',scenes:[
+   'Inside a curious museum, the explorer sees a skeleton holding up a model body. “Without support, the body would not keep its shape,” says Thylacine. “The skeleton also protects delicate organs.”',
+   'At the movement gallery, muscles pull on bones. A tendon introduces itself: “I connect muscle to bone.” A ligament adds, “I connect one bone to another at a joint.” The explorer bends an elbow and sees how muscles work in coordinated pairs.',
+   'Outside, a fish swims with fins, a bird flies with wings and a horse runs with legs. “Different animals have different movement structures,” says the guide. “Their bodies are suited to the way they move.”'
+  ],takeaway:'The skeleton supports and protects the body; muscles and joints enable movement. Tendons connect muscle to bone, while ligaments connect bone to bone.'},
+  '6-health':{title:'The Mystery of the Unhealthy School Pond',scenes:[
+   'Several students feel unwell after a picnic near a pond. The Bio Bunny team investigates the water tap, food stall and waste bins. “Germs can travel in different ways,” says Axolotl. “Let’s find the routes and block them.”',
+   'The team discovers that unsafe water and uncovered food can carry disease-causing microbes. Some infections can spread through air, direct contact or insects that act as vectors. The school nurse explains that handwashing, clean surroundings and safe food and water reduce risk.',
+   'The students organise a clean-water station, proper waste disposal and a handwashing corner. They learn that vaccination can protect against certain infectious diseases too. “Prevention works best when healthy habits and community care work together,” says Dodo.'
+  ],takeaway:'Hygiene, sanitation, safe food and water, vaccination and a clean environment help prevent disease.'},
+  '7-plantlife':{title:'The Leaf That Opened a Solar Kitchen',scenes:[
+   'A tiny explorer lands on the surface of a green leaf just as sunlight appears. A chloroplast waves from inside a leaf cell. “Welcome to the solar kitchen! We use light energy to help make sugars.”',
+   'Water arrives from the roots and carbon dioxide enters from the air. The chloroplast explains that photosynthesis uses light energy to build sugars from these raw materials, and oxygen is released. The explorer watches the leaf store energy in food.',
+   'A xylem vessel carries water and minerals from the roots. A phloem tube carries sugars to places that need them. At night, the plant still respires, releasing usable energy from food. “Photosynthesis makes food; respiration releases energy from it,” the chloroplast reminds the explorer.'
+  ],takeaway:'Photosynthesis stores light energy in sugars. Xylem transports water and minerals, phloem transports sugars, and plants also respire.'},
+  '7-animal':{title:'A Parcel’s Journey Through the Animal City',scenes:[
+   'A bite of food enters the Animal City with the explorer. The digestive team breaks it into small soluble molecules that can pass into the body. “Food must be digested before many of its nutrients can be absorbed,” explains Axolotl.',
+   'The nutrients travel through the blood to body cells. In the lungs, oxygen enters the blood. Cells use oxygen and nutrients in respiration to release energy. Red blood cells carry much of the oxygen with the help of haemoglobin.',
+   'At the kidney station, wastes are removed from the blood and extra water and salts are balanced. The guide connects the stations: nutrition, respiration, transport and excretion are different jobs, but they work together to keep an animal alive.'
+  ],takeaway:'Animals need nutrition, respiration, transport and excretion. These life processes work together to supply materials and energy and remove wastes.'},
+  '7-adolescence':{title:'The Growing-Up Control Room',scenes:[
+   'At the school science fair, the explorer discovers a control room full of message tubes. The endocrine glands are sending tiny chemical messages called hormones through the blood. “These messages help coordinate changes in the body,” says Saola.',
+   'A student notices that classmates are growing at different speeds. Thylacine explains, “During adolescence, the body changes and puberty begins. The timing and pace are different for each person. These changes are a normal part of growing up.”',
+   'The team builds a healthy routine with nutritious food, enough sleep, physical activity and personal hygiene. “There is no need to compare your growth with someone else’s,” says the guide. “Look after your body and ask a trusted adult or health professional when you need help.”'
+  ],takeaway:'Adolescence is a normal stage of development. Hormones help coordinate puberty, and healthy habits support growing bodies.'},
+  '7-reproduction':{title:'The Secret Delivery at the Flower Festival',scenes:[
+   'At a flower festival, the explorer meets a stamen wearing a yellow dusting of pollen. “I am part of the male reproductive structure,” it says. The pistil points to its stigma and ovary, where ovules are found.',
+   'A bee visits the flower and carries pollen from anther to stigma. “That transfer is called pollination,” explains Glass Frog. Later, a male gamete from the pollen reaches the female gamete in an ovule and they fuse. “That is fertilisation,” says the flower.',
+   'The fertilised ovule develops into a seed containing an embryo. When conditions such as water, air and suitable warmth are right, the seed may germinate and a new plant begins to grow.'
+  ],takeaway:'Pollination transfers pollen to the stigma. Fertilisation is the fusion of gametes; seeds contain embryos and can germinate in suitable conditions.'},
+  '7-nutrition':{title:'The Food Detective and the Missing Nutrients',scenes:[
+   'A food detective enters a garden where a green plant is making its own food. “I am an autotroph,” says the plant. Nearby, a rabbit nibbles leaves. “I am a heterotroph. I get food by eating other organisms.”',
+   'At the digestion lab, a piece of bread is broken into smaller molecules. Enzymes act like tiny helpers that speed up chemical reactions. They work best under suitable conditions, and different enzymes act on different food substances.',
+   'The detective follows the nutrients as they are absorbed and used by cells. “Nutrition is how organisms obtain or make food and use it,” explains Dodo. “It supplies both the materials and energy needed for life.”'
+  ],takeaway:'Autotrophs make their own organic food; heterotrophs obtain it from other organisms. Digestion breaks food into absorbable molecules, often with enzyme help.'},
+  '7-forest':{title:'The Forest Floor’s Recycling Secret',scenes:[
+   'After a storm, leaves and fallen branches cover the forest floor. The explorer worries that the forest will soon be buried. A mushroom pops up and laughs: “This is where our recycling team gets to work!”',
+   'Fungi and bacteria break down dead plants and animals. They are decomposers, returning nutrients to the soil. Plants absorb these nutrients, herbivores eat plants, and predators may eat herbivores. The forest is connected through food relationships.',
+   'A soil scientist explains that soil forms slowly from weathered rock and organic matter. It provides support, water and nutrients for plants and is home to many organisms. The explorer realises that protecting the forest also means protecting its soil and decomposers.'
+  ],takeaway:'Forests contain producers, consumers and decomposers. Decomposers recycle nutrients, and soil is a slowly formed living resource.'},
+  '8-microbes':{title:'The Invisible City Beneath the Microscope',scenes:[
+   'A drop of pond water looks ordinary until the explorer peers through a microscope. Suddenly it becomes a bustling city of tiny organisms. A bacterium, a protozoan and a microscopic alga wave from different corners.',
+   'The microscope guide explains that microbes include bacteria, fungi, protozoa and microscopic algae. Viruses are even smaller and can reproduce only inside living host cells. Some microbes cause disease, but many are helpful.',
+   'A friendly yeast cell helps dough rise, bacteria help recycle nutrients, and some microorganisms are used to make medicines. “Never judge a whole group by a few harmful members,” says Glass Frog. “Microbes have many different roles.”'
+  ],takeaway:'Microorganisms include several groups and have both harmful and useful roles. Viruses reproduce only inside host cells; microscopes help us observe tiny life.'},
+  '8-health':{title:'The Body’s Security Team: A Health Adventure',scenes:[
+   'The explorer enters a miniature body city where guards are checking every visitor. A pathogen tries to enter, but the body’s protective barriers and immune cells are alert. “Health is more than simply not being sick,” says Axolotl. “It includes physical, mental and social well-being.”',
+   'The immune team explains that pathogens are disease-causing agents. The body can defend itself in several ways, and vaccines help the immune system prepare to recognise particular infectious agents.',
+   'Outside the body city, the explorer makes a health plan: safe food and water, handwashing, exercise, enough sleep and balanced meals. “Prevention is a team effort,” says Dodo. “Healthy habits support the body, while vaccination gives specific protection against certain diseases.”'
+  ],takeaway:'Health includes physical, mental and social well-being. Hygiene, nutrition, activity, sleep and vaccination support health and disease prevention.'},
+  '8-ecosystem':{title:'The Web of Life: One Change, Many Ripples',scenes:[
+   'The explorer steps into a meadow where sunlight falls on grass, a grasshopper feeds, a frog catches the grasshopper and a snake hunts the frog. “This is a food chain,” explains Thylacine. “It shows one path along which energy moves.”',
+   'The grass captures sunlight to make food. Energy passes from producers to consumers, but some is used in life processes and lost as heat at each step. Nearby, fungi and bacteria break down dead matter and return nutrients to the environment.',
+   'A stream dries up and the meadow begins to change. Fewer plants mean less food for plant-eaters, which affects predators too. The explorer sees that an ecosystem includes organisms and non-living factors such as light, water, air and soil—and that changes can ripple through the whole community.'
+  ],takeaway:'An ecosystem includes living and non-living components. Energy flows through food chains while nutrients are recycled; changes can affect connected populations.'},
+  '8-cell':{title:'A Tour Inside the Cell: The Tiny Working City',scenes:[
+   'The explorer shrinks and passes through the boundary of a cell. The cell membrane opens like a carefully controlled gate. “I decide what enters and leaves,” it says. Inside, the cytoplasm holds many busy structures called organelles.',
+   'The nucleus shows the explorer its chromosomes and explains that it stores most of the cell’s genetic information. Mitochondria release usable energy from food, while ribosomes help make proteins. Each organelle has a specialised job.',
+   'The explorer visits a plant cell and notices an extra strong outer wall, chloroplasts and a large central vacuole. “Plant and animal cells share many structures, but plant cells have these features,” explains Axolotl. The explorer now understands why the cell is called the basic structural and functional unit of life.'
+  ],takeaway:'Cells are the basic units of life. The membrane controls exchange, organelles perform specialised jobs, and typical plant cells have a cell wall, chloroplasts and a large vacuole.'},
+  '8-life-cycle':{title:'The Next Generation: A Life-Cycle Expedition',scenes:[
+   'In a garden nursery, the explorer finds a seed, a young plant and a flowering adult. “A life cycle shows the stages an organism passes through,” says Saola. “Growth and development change an organism over time.”',
+   'A strawberry plant sends out a runner that can grow into a new plant. This is a form of asexual reproduction and can happen from one parent. In another flower, pollen delivers male gametes and fertilisation joins male and female gametes.',
+   'The guide explains that sexual reproduction usually involves two gametes and creates new combinations of genetic information. Both forms of reproduction produce new individuals and help continue a species across generations.'
+  ],takeaway:'Reproduction produces new individuals. Asexual reproduction usually involves one parent; sexual reproduction involves fusion of gametes and creates genetic variation.'},
+  '8-conserve':{title:'The Last Safe Home: A Wildlife Rescue Story',scenes:[
+   'The Bio Bunny crew receives a distress call from a forest. Animals are losing places to live as trees are cleared and streams become polluted. “A species cannot survive for long without the habitat and resources it needs,” says Thylacine.',
+   'The team investigates several threats: habitat loss, pollution, overhunting and invasive species. Each can disturb food relationships and reduce biodiversity. A small change in one part of the habitat may affect many other organisms.',
+   'The students work with the park team to restore native plants, protect breeding places, reduce waste and explain why wildlife should not be taken from nature. “Conservation is not just saving one animal,” says Dodo. “It means protecting species and the habitats that support them.”'
+  ],takeaway:'Habitat protection and restoration, reduced pollution, sustainable use and control of invasive species help conserve biodiversity.'}
+ };
+ const story=stories[lesson.id];
+ if(!story) return '';
+ return `<section class="story-lesson"><div class="story-kicker">📖 STORY ADVENTURE · ${activeCourse.label.toUpperCase()}</div><h3>${story.title}</h3><div class="story-guide-line"><b>${guide} is your guide</b><span>Follow the clues, explore the science and solve the mission.</span></div>${story.scenes.map((scene,i)=>`<p class="story-scene"><span class="story-scene-number">SCENE ${i+1}</span>${scene}</p>`).join('')}<div class="story-mission"><b>🔎 Your explorer mission</b><ol>${lesson.points.map(p=>`<li>${p}</li>`).join('')}</ol></div><p class="story-ending"><strong>What the adventure taught us:</strong> ${story.takeaway}</p><p class="story-next">🌟 Now try the lesson challenge below and see how much of the adventure you remember!</p></section>`;
 }
 function characterTeamHtml():string {
  const adventure = activeCourse.id==='6' || activeCourse.id==='7'
