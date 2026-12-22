@@ -498,7 +498,11 @@ function bind() {
   const status=document.querySelector<HTMLElement>('#listen-status');
   const welcome=learnerNickname?'Hey '+learnerNickname+'! ':'Hello, young scientist! ';
   const voiceOpening=activeCharacter.name==='Dodo'?'Come on, explorer! ':activeCharacter.name==='Axolotl'?'No worries, '+(learnerNickname||'friend')+'! Let’s make this simple. ':activeCharacter.name==='Thylacine'?'Gather around for a science story. ':activeCharacter.name==='Kākāpō'?'Ready, '+(learnerNickname||'champion')+'? Let’s test your brain! ':activeCharacter.name==='Saola'?'Let’s quietly explore nature together. ':'Eagle eyes, '+(learnerNickname||'scientist')+'! Notice these details. ';
-  const textToRead=welcome+voiceOpening+activeLesson.title+'. '+activeLesson.key+' '+activeLesson.points.join(' ');
+  const storyPanel=document.querySelector<HTMLElement>('.story-lesson');
+  const storyNarration=storyPanel?.innerText?.replace(/📖|🔎|🌟/g,' ').replace(/SCENE\s+\d+/g,'Scene')?.replace(/\s+/g,' ').trim();
+  const lessonNarration=activeLesson.title+'. '+activeLesson.key+' '+activeLesson.points.join(' ');
+  const textToRead=welcome+voiceOpening+(storyNarration||lessonNarration);
+  const narrationLabel=storyNarration?'story adventure':'lesson summary';
   if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
    if(status) status.textContent='Voice playback is not supported in this browser. Try opening Bio Bunny in Chrome.';
    return;
@@ -513,7 +517,7 @@ function bind() {
    }
    if(speech.paused){
     speech.resume();
-    if(status)status.textContent='🔊 Playing lesson audio…';
+    if(status)status.textContent='🔊 Playing \${narrationLabel}…';
     if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}
     return;
    }
@@ -523,11 +527,11 @@ function bind() {
    const characterIndex=characters.indexOf(activeCharacter);
    if(availableVoices.length) utterance.voice=availableVoices[activeCharacter.voice.voiceIndex%availableVoices.length];
    utterance.lang='en-IN'; utterance.rate=activeCharacter.voice.rate; utterance.pitch=activeCharacter.voice.pitch;
-   utterance.onstart=()=>{if(status)status.textContent='🔊 Playing lesson audio…';if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}};
-   utterance.onend=()=>{if(status)status.textContent='Finished listening. You can play it again.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
+   utterance.onstart=()=>{if(status)status.textContent='🔊 Playing \${narrationLabel}…';if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}};
+   utterance.onend=()=>{if(status)status.textContent='Finished listening. You can play the \${narrationLabel} again.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
    utterance.onerror=(event)=>{if(status)status.textContent='Audio could not start ('+event.error+'). Check your device media volume or try Chrome.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
    speech.speak(utterance);
-   if(status && window.speechSynthesis.pending) status.textContent='Preparing voice…';
+   if(status && window.speechSynthesis.pending) status.textContent='Preparing \${narrationLabel}…';
    if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}
   } catch(error) {
    if(status)status.textContent='Unable to play audio on this device. Try Chrome or check text-to-speech settings.';
