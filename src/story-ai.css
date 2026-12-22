@@ -31,3 +31,8 @@
 .story-ending{margin:17px 0 0;padding:14px 16px;border-radius:14px;background:#fff1cf;color:#66532e;font-size:13px;line-height:1.7}
 .story-next{margin:12px 0 0;color:#59805d;font-size:12px;font-weight:900}
 @media(max-width:600px){.story-lesson{margin:16px 12px;padding:19px 15px;border-radius:19px}.story-scene{padding:13px 13px 13px 15px;font-size:13px}}
+
+
+/* Character voice comparison studio */
+.voice-test-panel{max-width:1120px;margin:20px auto 0;padding:22px 24px;border:1px solid #e5e5d8;border-radius:20px;background:#fffdf7}.voice-test-panel h3{font:800 23px 'Baloo 2';color:#3d5941;margin:5px 0}.voice-test-panel>div:first-child p{font-size:12px;line-height:1.65;color:#71806d;max-width:680px}.voice-test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.voice-test-button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:13px;border:1px solid #e5e8d9;border-radius:14px;background:#fff;color:#425c43;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}.voice-test-button:hover{transform:translateY(-2px);border-color:#9bbd8d;box-shadow:0 6px 16px #536d3514}.voice-test-button>span{font-size:25px}.voice-test-button b{font:800 15px 'Baloo 2'}.voice-test-button small{font-size:10px;color:#7c8876}.voice-test-button strong{margin-top:5px;font-size:11px;color:#527a4f}.voice-test-status{margin:13px 0 0;padding:10px 12px;border-radius:10px;background:#f0f5e9;color:#58704e;font-size:11px;line-height:1.5}
+@media(max-width:600px){.voice-test-panel{margin:16px 12px;padding:18px 14px}.voice-test-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.voice-test-button{padding:11px}}
