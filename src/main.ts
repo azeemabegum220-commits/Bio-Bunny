@@ -517,7 +517,7 @@ function bind() {
    }
    if(speech.paused){
     speech.resume();
-    if(status)status.textContent='🔊 Playing \${narrationLabel}…';
+    if(status)status.textContent='🔊 Playing '+narrationLabel+'…';
     if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}
     return;
    }
@@ -527,11 +527,11 @@ function bind() {
    const characterIndex=characters.indexOf(activeCharacter);
    if(availableVoices.length) utterance.voice=availableVoices[activeCharacter.voice.voiceIndex%availableVoices.length];
    utterance.lang='en-IN'; utterance.rate=activeCharacter.voice.rate; utterance.pitch=activeCharacter.voice.pitch;
-   utterance.onstart=()=>{if(status)status.textContent='🔊 Playing \${narrationLabel}…';if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}};
-   utterance.onend=()=>{if(status)status.textContent='Finished listening. You can play the \${narrationLabel} again.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
+   utterance.onstart=()=>{if(status)status.textContent='🔊 Playing '+narrationLabel+'…';if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}};
+   utterance.onend=()=>{if(status)status.textContent='Finished listening. You can play the '+narrationLabel+' again.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
    utterance.onerror=(event)=>{if(status)status.textContent='Audio could not start ('+event.error+'). Check your device media volume or try Chrome.';if(button){button.textContent='🔊 Listen';button.title='Listen to character';}};
    speech.speak(utterance);
-   if(status && window.speechSynthesis.pending) status.textContent='Preparing \${narrationLabel}…';
+   if(status && window.speechSynthesis.pending) status.textContent='Preparing '+narrationLabel+'…';
    if(button){button.textContent='⏸ Pause';button.title='Pause character audio';}
   } catch(error) {
    if(status)status.textContent='Unable to play audio on this device. Try Chrome or check text-to-speech settings.';
